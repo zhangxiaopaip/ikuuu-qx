@@ -1,0 +1,6 @@
+# iKuuu 签到任务（圈叉 HTTP 请求用，不能靠重写订阅导入）
+# 添加方法：圈叉 > 风车 > 工具&分析 > HTTP 请求 > 右上角 + > 文本方式添加，逐条粘贴下面两行
+# 加完在列表里能看到「iKuuu 定时签到」和「iKuuu 签到（手动）」，点手动那条可立即跑一次验证。
+# 如果直接改配置文件，把下面两行放到 [task_local] 段下。
+0 8 * * * https://raw.githubusercontent.com/zhangxiaopaip/ikuuu-qx/main/ikuuu-checkin-qx.js#notify=true&expireInfo=true&parallel=false, tag=iKuuu 定时签到, enabled=true
+event-interaction https://raw.githubusercontent.com/zhangxiaopaip/ikuuu-qx/main/ikuuu-checkin-qx.js#notify=true&expireInfo=true&parallel=false, tag=iKuuu 签到（手动）, enabled=true

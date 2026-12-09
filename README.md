@@ -25,6 +25,13 @@ QX 原生是 `$environment.variables`、`$prefs`、`$notify`、`$task.fetch`（P
 脚本地址就是本仓库的 raw 链接，`iKuuu.conf` 里已写好。
 
 ## 使用步骤
-1. 圈叉导入订阅，开启 MITM，安装并信任证书
-2. Safari 打开 https://ikuuu.org 登录一次，抓取脚本会自动保存 Cookie（会弹通知）
-3. 抓到后可把抓取规则注释掉；每天 08:00 自动签到，或点「iKuuu 签到（手动）」手动跑一次
+1. 圈叉导入重写订阅 `iKuuu.conf`（只含 Cookie 抓取重写 + MITM），开启重写、MITM，安装并信任证书
+2. 手动加两个任务（见 `iKuuu-tasks.txt`）：圈叉 > 工具&分析 > HTTP 请求 > 右上角 + > 文本方式添加，逐条粘贴那两行
+3. Safari 打开 https://ikuuu.org 登录一次，抓取脚本会自动保存 Cookie（会弹通知）
+4. 抓到后可把抓取规则注释掉；每天 08:00 自动签到，或点「iKuuu 签到（手动）」手动跑一次
+
+## 为什么只导入订阅，HTTP 请求列表里看不到任务？
+圈叉没有 task_remote：重写订阅（rewrite_remote）只加载 `[rewrite_local]` 和 `[mitm]`，
+`[task_local]` 写在订阅文件里也会被忽略，定时/手动任务必须写在本地配置的 `[task_local]` 里，
+也就是上面第 2 步手动加。抓取脚本本身是重写规则，不在 HTTP 请求列表里显示，
+它在「重写」列表里，打开 ikuuu.org 时才触发。
